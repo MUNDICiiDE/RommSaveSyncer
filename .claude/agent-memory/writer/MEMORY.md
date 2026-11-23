@@ -1,3 +1,4 @@
 - [Build gotchas](build-gotchas.md) — M1 toolchain findings: task names, SDK 37, material3, AGP 9 KMP DSL, sigil MSVC JNI stub
 - [RomM client gotchas](romm-client-gotchas.md) — M3: 5.4.1 query-vs-multipart, device flow, 1s timestamps, KMP integration plugin, detekt limits
+- [S1 spike gotchas](s1-spike-gotchas.md) — spikeOnly settings flag, dbus-java 5.2.0 API that compiles, detekt traps
 - [RomM harness gotchas](romm-harness-gotchas.md) — M2: RomM 5.4.1 CSRF/bootstrap/scan API, integration-test plugin, detekt traps, shell traps
