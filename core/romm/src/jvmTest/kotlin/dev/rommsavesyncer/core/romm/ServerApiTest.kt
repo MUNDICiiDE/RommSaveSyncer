@@ -18,11 +18,11 @@ class ServerApiTest {
     fun heartbeatReportsTheVersionWithoutCredentials() =
         runSuspending {
             val romm =
-                MockRomm { json("""{"SYSTEM":{"VERSION":"5.4.1","SHOW_SETUP_WIZARD":false}}""") }
+                MockRomm { json("""{"SYSTEM":{"VERSION":"5.5.2","SHOW_SETUP_WIZARD":false}}""") }
 
             val info = romm.client.serverInfo()
 
-            assertEquals("5.4.1", info.version)
+            assertEquals("5.5.2", info.version)
             assertFalse(info.showSetupWizard)
             assertEquals(HttpMethod.Get, romm.request.method)
             assertEquals("/api/heartbeat", romm.request.url.encodedPath)
@@ -32,18 +32,19 @@ class ServerApiTest {
     @Test
     fun theMinimumVersionAndNewerAreAccepted() =
         runSuspending {
-            assertEquals("5.4.1", heartbeat("5.4.1").requireSupportedServer().version)
-            assertEquals("5.5.0-beta.1", heartbeat("5.5.0-beta.1").requireSupportedServer().version)
+            assertEquals("5.5.2", heartbeat("5.5.2").requireSupportedServer().version)
+            assertEquals("5.6.0-beta.1", heartbeat("5.6.0-beta.1").requireSupportedServer().version)
         }
 
     @Test
     fun anOlderServerIsRefusedWithItsVersion() =
         runSuspending {
-            val client = heartbeat("5.4.0")
+            for (version in listOf("5.4.1", "5.5.1")) {
+                val client = heartbeat(version)
+                val refused = assertFailsWith<RommException.UnsupportedServer> { client.requireSupportedServer() }
 
-            val refused = assertFailsWith<RommException.UnsupportedServer> { client.requireSupportedServer() }
-
-            assertEquals("5.4.0", refused.reportedVersion)
+                assertEquals(version, refused.reportedVersion)
+            }
         }
 
     @Test

@@ -21,12 +21,12 @@ class RommServerIntegrationTest {
                 .getValue("SYSTEM")
 
         assertEquals(
-            "5.4.1",
+            "5.5.2",
             system.jsonObject
                 .getValue("VERSION")
                 .jsonPrimitive.content,
         )
-        assertEquals("5.4.1", ROMM_IMAGE.substringAfter(':'))
+        assertEquals("5.5.2", ROMM_IMAGE.substringAfter(':'))
     }
 
     @Test

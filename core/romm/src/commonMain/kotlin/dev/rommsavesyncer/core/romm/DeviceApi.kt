@@ -20,8 +20,8 @@ enum class SyncMode {
 }
 
 /**
- * The body of `POST /api/devices`. RomM matches an existing device by MAC address, hostname and platform, so
- * registering again returns the same device (`allowExisting`) unless [allowDuplicate] asks for a new one.
+ * The body of `POST /api/devices`. RomM 5.5.2 can reuse a matching fingerprint only for a device
+ * within the caller's scope. A paired client should keep the device ID returned by pairing.
  */
 @Serializable
 data class DeviceRegistration(

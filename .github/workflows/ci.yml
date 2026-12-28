@@ -19,12 +19,10 @@ defaults:
 
 jobs:
   linux:
-    name: Linux (check, tarball, APK)
+    name: Android checks and APK
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          submodules: recursive
 
       - uses: actions/setup-java@v5
         with:
@@ -33,66 +31,21 @@ jobs:
 
       - uses: android-actions/setup-android@v4
         with:
-          packages: platform-tools platforms;android-37.0 build-tools;36.0.0
+          packages: platform-tools platforms;android-37.0 platforms;android-37.1 build-tools;36.0.0
 
       - uses: gradle/actions/setup-gradle@v5
 
-      - name: Install native libraries for the Compose UI test
-        run: sudo apt-get update && sudo apt-get install -y libgl1 libfontconfig1 libxrender1 libxtst6 libxi6
-
-      - name: Check (tests, ktlint, detekt, lint; builds sigil's JNI library with gcc)
+      - name: Check unit tests and lint
         run: chmod +x gradlew && ./gradlew check
 
       - name: Integration tests against the pinned RomM in Docker (Docker is preinstalled on ubuntu-latest)
         run: ./gradlew integrationTest -Promm=docker
-
-      - name: Build the Linux distributable and tar it
-        run: |
-          ./gradlew :desktop:app:createReleaseDistributable
-          tar -czf RommSaveSyncer-linux-x64.tar.gz -C desktop/app/build/compose/binaries/main-release/app RommSaveSyncer
 
       - name: Build the debug APK
         run: ./gradlew :android:app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: RommSaveSyncer-linux-x64
-          path: RommSaveSyncer-linux-x64.tar.gz
-          if-no-files-found: error
-
-      - uses: actions/upload-artifact@v4
-        with:
           name: RommSaveSyncer-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-
-  windows:
-    name: Windows (check, MSI)
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          submodules: recursive
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools platforms;android-37.0 build-tools;36.0.0
-
-      - uses: gradle/actions/setup-gradle@v5
-
-      - name: Check (tests, ktlint, detekt, lint; builds sigil's JNI library with MSVC)
-        run: ./gradlew check
-
-      - name: Build the MSI
-        run: ./gradlew :desktop:app:packageReleaseMsi
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: RommSaveSyncer-windows-msi
-          path: desktop/app/build/compose/binaries/main-release/msi/*.msi
           if-no-files-found: error

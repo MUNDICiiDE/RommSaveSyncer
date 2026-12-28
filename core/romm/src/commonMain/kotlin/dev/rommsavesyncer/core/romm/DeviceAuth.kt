@@ -152,7 +152,7 @@ object SystemPollTimer : PollTimer {
 }
 
 /**
- * The device flow (RFC 8628, as RomM 5.4.1 implements it): refuse an unsupported server, start pairing,
+ * The device flow (RFC 8628, as RomM implements it): refuse an unsupported server, start pairing,
  * show the code, then poll until the user approves. Polls every `interval` seconds, [SLOW_DOWN_STEP]
  * longer after each `slow_down`.
  */

@@ -19,7 +19,7 @@ import java.time.Duration
 
 /**
  * An HTTP client that is logged in to RomM as the admin user, with a bearer token from the OAuth password grant
- * (`POST /api/token`, RomM 5.4.1 `backend/endpoints/auth.py`). Bearer requests are exempt from RomM's CSRF check.
+ * (`POST /api/token`, RomM 5.5.2 `backend/endpoints/auth.py`). Bearer requests are exempt from RomM's CSRF check.
  *
  * Paths are relative to the server, such as `/api/roms`. If a request is rejected with 401 (the token expired),
  * the client logs in again and repeats it once.
@@ -144,7 +144,7 @@ class RommAdminClient(
         private const val HTTP_UNAUTHORIZED = 401
         private val REQUEST_TIMEOUT = Duration.ofSeconds(30)
 
-        /** Every scope RomM 5.4.1 defines (`handler/auth/constants.py`), which an admin may request. */
+        /** Every scope RomM 5.5.2 defines (`handler/auth/constants.py`), which an admin may request. */
         private val ADMIN_SCOPES =
             listOf(
                 "me.read",

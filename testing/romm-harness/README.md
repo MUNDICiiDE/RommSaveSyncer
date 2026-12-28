@@ -1,6 +1,6 @@
 # RomM test harness
 
-A throwaway [RomM](https://github.com/rommapp/romm) server for integration tests: `rommapp/romm:5.4.1` on
+A throwaway [RomM](https://github.com/rommapp/romm) server for integration tests: `rommapp/romm:5.5.2` on
 `mariadb:11.8.9`, with a synthetic ROM library for the v1 systems (GB, GBC, GBA, NES, SNES, N64, DS, PS1, GameCube).
 No metadata provider is configured or contacted, and nothing persists between runs.
 
@@ -59,7 +59,7 @@ docker compose -f testing/romm-harness/docker-compose.yml down -v   # removes ev
 Open port 8080 in the PC's firewall for other devices. The compose file has no named volumes, so `down -v` leaves
 nothing behind.
 
-## Facts checked against RomM 5.4.1
+## Facts checked against RomM 5.5.2
 
 - Library layout: `/romm/library/roms/<platform-slug>/<file>` is the default (`DEFAULT_ROM_STRUCTURE`,
   `backend/config/config_manager.py`); the slugs are `gb gbc gba nes snes n64 nds psx ngc` (`backend/utils/platform_slugs.py`).

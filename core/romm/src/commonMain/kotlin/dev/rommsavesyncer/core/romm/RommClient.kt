@@ -6,7 +6,7 @@ import io.ktor.client.HttpClient
  * Everything the app asks of a RomM server, signed in with a device token. Every call throws a
  * [RommException] on failure; none of them retries.
  *
- * Verified against RomM 5.4.1 (`backend/endpoints`). Create one with [KtorRommClient].
+ * Requires RomM [MINIMUM_ROMM_VERSION] or newer. Create one with [KtorRommClient].
  */
 interface RommClient :
     RommServerApi,

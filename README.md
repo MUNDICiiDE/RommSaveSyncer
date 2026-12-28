@@ -1,36 +1,30 @@
 # RommSaveSyncer
 
-Keeps emulator saves in sync between your devices through a [RomM](https://github.com/rommapp/romm) server. It runs
-alongside your existing launcher (ES-DE, Steam, ...) on Windows, Linux (Bazzite) and Android. See
-[GLOSSARY.md](GLOSSARY.md) for the terms, [docs/PLAN.md](docs/PLAN.md) for the plan and milestones, and
-[docs/adr](docs/adr) for design decisions.
+An Android app for the AYN Thor, intended to exchange emulator saves with CabinetOS through
+[RomM](https://github.com/rommapp/romm). The app currently displays a title screen. The shared
+Kotlin core includes a RomM client and a Docker test harness. Save synchronization is still planned.
 
-Status: milestone M1 (scaffolding). The app only shows a hello window and a hello activity so far.
-
-License: GPL-3.0 (see [LICENSE](LICENSE)).
+See the [milestones](docs/PLAN.md), [glossary](GLOSSARY.md) and [design decisions](docs/adr).
+The project is licensed under [GPL-3.0](LICENSE).
 
 ## Build and test
 
-Requirements: JDK 21 (Temurin), the Android SDK (`local.properties` with `sdk.dir=...` or `ANDROID_HOME`), and the
-sigil submodule:
+Use JDK 21 and an Android SDK with platforms 37.0 and 37.1 and build tools 36.0.0. Set
+`ANDROID_HOME` or put `sdk.dir` in an untracked `local.properties`. The minimum device version
+is Android 13 (API 33). The JVM target runs the shared tests on the development machine.
+
+Run these commands from the repository root. In PowerShell use `.\gradlew.bat` in place of `./gradlew`.
 
 ```sh
-git submodule update --init --recursive
+./gradlew check
+./gradlew integrationTest -Promm=docker
+./gradlew :android:app:assembleDebug
 ```
 
-sigil's JNI library is built by Gradle with CMake: MSVC (Visual Studio with the C++ tools) on Windows, gcc on Linux.
-Gradle finds CMake through `-Pcmake.path=...`, the `CMAKE` environment variable, the CMake bundled with Visual Studio
-(Windows), or `cmake` on the PATH, in that order.
+- `check` runs unit tests (including the Robolectric launch test), ktlint, detekt and Android lint.
+- Integration tests require a running Docker engine. They start an isolated RomM 5.5.2 environment.
+  See [the harness](testing/romm-harness). The client requires RomM 5.5.2 or newer.
+- The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+  Its application ID ends in `.debug` so it keeps separate app data.
 
-```sh
-./gradlew check                                    # unit tests, ktlint, detekt, Android lint
-./gradlew integrationTest -Promm=docker            # RomM 5.4.1 in Docker (needs Docker running); see testing/romm-harness
-./gradlew :desktop:app:run                         # hello window
-./gradlew :desktop:app:createReleaseDistributable  # app folder with bundled JRE (tar it for Linux)
-./gradlew :desktop:app:packageReleaseMsi           # Windows installer (Compose Gradle plugin downloads WiX itself)
-./gradlew :android:app:assembleDebug               # debug APK
-./gradlew ktlintFormat                             # fix formatting
-```
-
-CI (`.github/workflows/ci.yml`) runs `check` on Linux and Windows and publishes the MSI, the Linux tarball and the
-debug APK as artifacts.
+[CI](.github/workflows/ci.yml) runs these steps on Ubuntu and uploads the debug APK.

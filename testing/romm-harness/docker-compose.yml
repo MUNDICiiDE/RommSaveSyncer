@@ -3,7 +3,7 @@
 # The names, credentials and images below mirror RommStack.kt; keep them in step.
 services:
   romm:
-    image: rommapp/romm:5.4.1
+    image: rommapp/romm:5.5.2
     environment:
       DB_HOST: romm-db
       DB_NAME: romm

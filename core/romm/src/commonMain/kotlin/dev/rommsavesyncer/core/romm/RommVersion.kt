@@ -1,9 +1,9 @@
 package dev.rommsavesyncer.core.romm
 
 /** The oldest RomM server this app supports; older servers are refused. */
-const val MINIMUM_ROMM_VERSION = "5.4.1"
+const val MINIMUM_ROMM_VERSION = "5.5.2"
 
-/** The numeric core of a RomM release such as `5.4.1`; a suffix like `-beta.2` is ignored. */
+/** The numeric core of a RomM release such as `5.5.2`; a suffix like `-beta.2` is ignored. */
 data class RommVersion(
     val major: Int,
     val minor: Int,

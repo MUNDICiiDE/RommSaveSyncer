@@ -5,7 +5,6 @@ import dev.rommsavesyncer.testing.harness.RommServer
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
-import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
@@ -19,7 +18,7 @@ class DeviceAuthIntegrationTest {
         runBlocking<Unit> {
             val info = unauthenticatedApi(env).requireSupportedServer()
 
-            assertEquals("5.4.1", info.version)
+            assertEquals("5.5.2", info.version)
             assertEquals(RommVersion.MINIMUM, info.parsedVersion)
         }
 
@@ -72,7 +71,7 @@ class DeviceAuthIntegrationTest {
         }
 
     @Test
-    fun registeringADeviceTwiceReturnsTheSameDeviceUnlessADuplicateIsAsked(env: RommEnvironment) =
+    fun pairedDeviceCannotReuseARegistrationForAnotherDevice(env: RommEnvironment) =
         runBlocking<Unit> {
             val device = SimulatedDevice.pair(env, "Registering device")
             val registration =
@@ -91,11 +90,13 @@ class DeviceAuthIntegrationTest {
             val second = device.client.registerDevice(registration)
             val duplicate = device.client.registerDevice(registration.copy(allowDuplicate = true))
 
+            // RomM 5.5.2 only reuses fingerprints within the paired device's scope.
+            // All three registrations describe a different device from the one paired above.
             assertFalse(first.alreadyExisted)
-            assertTrue(second.alreadyExisted)
-            assertEquals(first.deviceId, second.deviceId)
-            assertNotEquals(first.deviceId, duplicate.deviceId)
-            assertNotEquals(device.deviceId, first.deviceId)
+            assertFalse(second.alreadyExisted)
+            assertFalse(duplicate.alreadyExisted)
+            val ids = listOf(device.deviceId, first.deviceId, second.deviceId, duplicate.deviceId)
+            assertEquals(ids.size, ids.distinct().size)
         }
 
     @Test
@@ -142,7 +143,7 @@ class DeviceAuthIntegrationTest {
         }
 
     private companion object {
-        // RomM 5.4.1's device flow: `POLL_DEFAULT_INTERVAL_SECONDS` and `PENDING_TTL_SECONDS` in utils/device_auth.py.
+        // RomM 5.5.2's device flow: `POLL_DEFAULT_INTERVAL_SECONDS` and `PENDING_TTL_SECONDS` in utils/device_auth.py.
         const val POLL_INTERVAL_SECONDS = 5
         const val CODE_LIFETIME_SECONDS = 600
     }

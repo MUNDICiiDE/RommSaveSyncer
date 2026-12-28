@@ -13,10 +13,6 @@ class LintConventionPlugin : Plugin<Project> {
 
             extensions.configure<KtlintExtension> {
                 version.set(libs.findVersion("ktlint").get().requiredVersion)
-                filter {
-                    // Vendored sources (the sigil Kotlin binding) are not ours to format.
-                    exclude { it.file.path.replace('\\', '/').contains("/third_party/") }
-                }
             }
 
             extensions.configure<DetektExtension> {

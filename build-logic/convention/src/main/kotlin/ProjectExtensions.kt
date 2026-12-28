@@ -7,7 +7,7 @@ internal const val JAVA_TOOLCHAIN_VERSION = 21
 internal const val SHARED_JVM_TARGET = 17
 internal const val APP_PACKAGE = "dev.rommsavesyncer"
 
-// androidx.compose 1.12 needs compileSdk 37 (AGP downloads it); minSdk 33 is Android 13 (the AYN Thor).
+// The AYN Thor runs Android 13 (API 33).
 internal const val ANDROID_COMPILE_SDK = 37
 internal const val ANDROID_MIN_SDK = 33
 internal const val ANDROID_BUILD_TOOLS = "36.0.0"

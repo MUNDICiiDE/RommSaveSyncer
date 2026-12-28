@@ -16,7 +16,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
 
 /**
- * Two simulated Devices against RomM 5.4.1. The server is shared by every test, so each test uses its own
+ * Two simulated Devices against RomM. The server is shared by every test, so each test uses its own
  * fixture ROM and keeps its saves apart from the others'.
  */
 @RommServer
@@ -141,7 +141,7 @@ class SaveSyncIntegrationTest {
         }
 
     /**
-     * Pins RomM 5.4.1, which does NOT report a conflict here (PLAN section 9, R1). Negotiation pairs a client save
+     * Legacy negotiation does not report a conflict here. RomM pairs a client save
      * with only the newest row of its slot, and every slotted upload creates a new row, so B has no sync history
      * for A's newer row. Without history RomM compares timestamps alone ("no sync history"), and B's later
      * timestamp reads as a plain upload. The sync engine must decide conflicts from its own baselines.
@@ -171,9 +171,9 @@ class SaveSyncIntegrationTest {
         }
 
     /**
-     * Pins a RomM 5.4.1 quirk: the upload response is built from the in-memory row, which keeps the microseconds of
+     * Pins a RomM quirk: the upload response is built from the in-memory row, which keeps the microseconds of
      * `updated_at`, while the stored row (MariaDB TIMESTAMP without precision) holds whole seconds. Sync baselines
-     * (M4+) must take the server timestamp from a re-read or negotiate, never from the upload response.
+     * must take the server timestamp from a re-read or negotiate, never from the upload response.
      */
     @Test
     fun theStoredUpdatedAtIsTheUploadResponseTruncatedToWholeSeconds() =
@@ -191,7 +191,7 @@ class SaveSyncIntegrationTest {
             )
         }
 
-    /** The conflict RomM 5.4.1 really reports: no sync history, equal timestamps, different content. */
+    /** The conflict RomM really reports: no sync history, equal timestamps, different content. */
     @Test
     fun aSaveWithTheServersTimestampButOtherContentNegotiatesAsAConflict() =
         runBlocking<Unit> {

@@ -3,7 +3,7 @@ package dev.rommsavesyncer.testing.fixtures
 /**
  * The v1 systems with a fixture ROM.
  *
- * [platformSlug] is the folder name RomM maps to a platform (`UniversalPlatformSlug` in RomM 5.4.1's
+ * [platformSlug] is the folder name RomM maps to a platform (`UniversalPlatformSlug` in RomM 5.5.2's
  * `backend/utils/platform_slugs.py`), so the fixture library needs no `config.yml`.
  */
 enum class FixtureSystem(

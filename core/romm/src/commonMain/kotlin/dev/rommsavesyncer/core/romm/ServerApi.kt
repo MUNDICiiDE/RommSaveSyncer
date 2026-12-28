@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 
 /** What `GET /api/heartbeat` says about the server. */
 data class RommServerInfo(
-    /** The raw version string, such as `5.4.1`. */
+    /** The raw version string, such as `5.5.2`. */
     val version: String,
     val showSetupWizard: Boolean,
 ) {

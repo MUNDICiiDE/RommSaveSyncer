@@ -9,12 +9,21 @@ class AndroidAppConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             pluginManager.apply("com.android.application")
+            pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
             pluginManager.apply("rommsavesyncer.lint")
+
+            dependencies.add("implementation", dependencies.platform(libs.findLibrary("androidx-compose-bom").get()))
 
             extensions.configure<ApplicationExtension> {
                 namespace = APP_PACKAGE
-                compileSdk { version = release(ANDROID_COMPILE_SDK) }
+                compileSdk {
+                    // AndroidX Compose 1.13 requires the 37.1 API surface.
+                    version = release(ANDROID_COMPILE_SDK) { minorApiLevel = 1 }
+                }
                 buildToolsVersion = ANDROID_BUILD_TOOLS
+
+                buildFeatures.compose = true
+                testOptions.unitTests.isIncludeAndroidResources = true
 
                 defaultConfig {
                     applicationId = APP_PACKAGE

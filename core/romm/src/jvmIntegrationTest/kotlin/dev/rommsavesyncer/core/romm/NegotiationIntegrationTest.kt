@@ -15,7 +15,7 @@ import org.junit.jupiter.api.TestInstance
 import kotlin.time.Duration.Companion.hours
 
 /**
- * What RomM 5.4.1's negotiation answers in the cases the sync engine must not take at face value
+ * What RomM's negotiation answers in the cases the sync engine must not take at face value
  * (the engine decides from its own baselines): a first sync and a deletion on the server.
  */
 @RommServer

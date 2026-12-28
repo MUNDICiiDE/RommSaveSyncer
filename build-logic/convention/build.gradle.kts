@@ -12,7 +12,6 @@ dependencies {
     implementation(libs.kotlin.gradle.plugin)
     implementation(libs.kotlin.serialization.plugin)
     implementation(libs.kotlin.compose.compiler.plugin)
-    implementation(libs.compose.gradle.plugin)
     implementation(libs.android.gradle.plugin)
     implementation(libs.ktlint.gradle.plugin)
     implementation(libs.detekt.gradle.plugin)
@@ -36,10 +35,6 @@ gradlePlugin {
             id = "rommsavesyncer.serialization"
             implementationClass = "SerializationConventionPlugin"
         }
-        register("compose") {
-            id = "rommsavesyncer.compose"
-            implementationClass = "ComposeConventionPlugin"
-        }
         register("androidApp") {
             id = "rommsavesyncer.android-app"
             implementationClass = "AndroidAppConventionPlugin"
@@ -47,10 +42,6 @@ gradlePlugin {
         register("integrationTest") {
             id = "rommsavesyncer.integration-test"
             implementationClass = "IntegrationTestConventionPlugin"
-        }
-        register("sigilHostJni") {
-            id = "rommsavesyncer.sigil-host-jni"
-            implementationClass = "SigilHostJniConventionPlugin"
         }
     }
 }

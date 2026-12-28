@@ -52,7 +52,7 @@ private class FakeTimer : PollTimer {
 /** A device-flow API that answers each poll from [polls] in order. */
 private class ScriptedAuthApi(
     private val polls: MutableList<DevicePoll>,
-    private val version: String = "5.4.1",
+    private val version: String = MINIMUM_ROMM_VERSION,
 ) : RommDeviceAuthApi {
     var started = 0
     var polled = 0
@@ -80,7 +80,7 @@ class DeviceAuthTest {
     private fun scripted(
         vararg polls: DevicePoll,
         timer: FakeTimer = FakeTimer(),
-        version: String = "5.4.1",
+        version: String = MINIMUM_ROMM_VERSION,
     ): Triple<DeviceAuthorizer, ScriptedAuthApi, FakeTimer> {
         val api = ScriptedAuthApi(polls.toMutableList(), version)
         return Triple(DeviceAuthorizer(api, timer), api, timer)
@@ -267,7 +267,7 @@ class DeviceAuthTest {
     @Test
     fun anOldServerIsRefusedBeforePairingStarts() =
         runSuspending {
-            val (authorizer, api, timer) = scripted(version = "5.3.9")
+            val (authorizer, api, timer) = scripted(version = "5.4.1")
 
             assertFailsWith<RommException.UnsupportedServer> { authorizer.authorize(REQUEST) {} }
 
@@ -278,7 +278,7 @@ class DeviceAuthTest {
     @Test
     fun pairingChecksTheServerVersionThroughHttpToo() =
         runSuspending {
-            val romm = MockRomm { json("""{"SYSTEM":{"VERSION":"5.4.0","SHOW_SETUP_WIZARD":false}}""") }
+            val romm = MockRomm { json("""{"SYSTEM":{"VERSION":"5.5.1","SHOW_SETUP_WIZARD":false}}""") }
 
             assertFailsWith<RommException.UnsupportedServer> {
                 DeviceAuthorizer(romm.deviceAuth, FakeTimer()).authorize(REQUEST) {}
@@ -295,7 +295,7 @@ class DeviceAuthTest {
                 MockRomm { request ->
                     when (request.url.encodedPath) {
                         "/api/heartbeat" -> {
-                            json("""{"SYSTEM":{"VERSION":"5.4.1","SHOW_SETUP_WIZARD":false}}""")
+                            json("""{"SYSTEM":{"VERSION":"5.5.2","SHOW_SETUP_WIZARD":false}}""")
                         }
 
                         "/api/auth/device/init" -> {
